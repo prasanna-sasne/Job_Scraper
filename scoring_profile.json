@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "description": "Fit scoring for software engineering and developer roles in Pittsburgh, Pennsylvania, and remote US.",
+  "settings": {
+    "title_multiplier": 3,
+    "body_multiplier": 1,
+    "score_multiplier": 1.6,
+    "generic_cap": 35,
+    "standout_threshold": 60
+  },
+  "fit_terms": [
+    {
+      "pattern": "\\bsoftware (?:development )?(?:engineer|developer)\\b|\\bsoftware development engineer\\b",
+      "weight": 16
+    },
+    {
+      "pattern": "\\bfull[ -]?stack\\b|\\bfullstack\\b",
+      "weight": 13
+    },
+    {
+      "pattern": "\\bback[- ]?end\\b|\\bfront[- ]?end\\b",
+      "weight": 12
+    },
+    {
+      "pattern": "\\b(?:application|web|platform|cloud|systems|api|integration|data|automation) (?:software )?(?:engineer|developer)\\b",
+      "weight": 10
+    },
+    {
+      "pattern": "\\b(?:devops|site reliability|sre|reliability|infrastructure) engineer\\b",
+      "weight": 10
+    },
+    {
+      "pattern": "\\b(?:technical lead|tech lead|software architect|staff engineer|principal engineer)\\b",
+      "weight": 9
+    },
+    {
+      "pattern": "\\b(?:microservices|distributed systems|rest api|restful api|graphql|integration)\\b",
+      "weight": 8
+    },
+    {
+      "pattern": "\\b(?:java|spring boot|react|angular|node\\.js|nodejs|typescript|python|aws|docker|kubernetes|kafka|redis|mongodb)\\b",
+      "weight": 7
+    },
+    {
+      "pattern": "\\b(?:data engineer|data platform engineer|qa automation|test automation|software test engineer)\\b",
+      "weight": 8
+    }
+  ],
+  "signature_terms": [
+    "\\bsoftware (?:development )?(?:engineer|developer)\\b|\\bsoftware development engineer\\b",
+    "\\bfull[ -]?stack\\b|\\bfullstack\\b|\\bback[- ]?end\\b|\\bfront[- ]?end\\b",
+    "\\b(?:application|web|platform|cloud|systems|api|integration|data|automation) (?:software )?(?:engineer|developer)\\b",
+    "\\b(?:devops|site reliability|sre|reliability|infrastructure) engineer\\b",
+    "\\b(?:technical lead|tech lead|software architect|staff engineer|principal engineer)\\b",
+    "\\b(?:data engineer|data platform engineer|qa automation|test automation|software test engineer)\\b"
+  ],
+  "poor_fit_terms": []
+}
