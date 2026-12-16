@@ -1,414 +1,339 @@
-
 {
-  "_README": "Software Engineering Job Tracker. Edit this single config to control scraper and dashboard. Title matching is case-insensitive substring matching unless otherwise specified.",
-
+  "_README": "ONE config file drives the whole tracker (scraper + dashboard). Edit it by hand, or generate it from your CV using docs/cv-to-config-prompt.md. After editing, commit it and re-run the workflows. All matching is case-insensitive substring on the JOB TITLE unless noted.",
   "profile": {
-    "title": "Software Engineering Job Tracker",
-    "subtitle": "Pennsylvania · Pittsburgh · Remote · USA",
-    "emoji": "💻"
+    "title": "Environmental / Toxicology Job Tracker",
+    "subtitle": "California · Oregon · Australia",
+    "emoji": "🧪"
   },
-
   "keywords": {
+    "_comment": "A job TITLE is kept if it contains any of these. Use full words; multi-word phrases match as substrings.",
     "include": [
-      "software engineer",
-      "software developer",
-      "software development engineer",
-      "full stack engineer",
-      "full-stack engineer",
-      "fullstack engineer",
-      "full stack developer",
-      "full-stack developer",
-      "fullstack developer",
-      "backend engineer",
-      "back-end engineer",
-      "back end engineer",
-      "backend developer",
-      "back-end developer",
-      "back end developer",
-      "frontend engineer",
-      "front-end engineer",
-      "front end engineer",
-      "frontend developer",
-      "front-end developer",
-      "front end developer",
-      "web developer",
-      "web engineer",
-      "application developer",
-      "application engineer",
-      "application software engineer",
-      "product engineer",
-      "platform engineer",
-      "systems engineer",
-      "systems software engineer",
-      "distributed systems engineer",
-      "api developer",
-      "api engineer",
-      "integration engineer",
-      "integration developer",
-      "microservices",
-      "java developer",
-      "java engineer",
-      "java software engineer",
-      "spring boot",
-      "spring developer",
-      "spring engineer",
-      "node.js developer",
-      "nodejs developer",
-      "node.js engineer",
-      "typescript developer",
-      "javascript developer",
-      "react developer",
-      "react engineer",
-      "angular developer",
-      "angular engineer",
-      "python developer",
-      "python engineer",
-      "python software engineer",
-      "full stack",
-      "full-stack",
-      "backend",
-      "back-end",
-      "frontend",
-      "front-end",
-      "software applications",
-      "enterprise applications",
-      "enterprise software",
-      "cloud software engineer",
-      "cloud application developer",
-      "cloud engineer",
-      "aws developer",
-      "aws engineer",
-      "devops engineer",
-      "build and release engineer",
-      "site reliability engineer",
-      "sre engineer",
-      "reliability engineer",
-      "infrastructure software engineer",
-      "data engineer",
-      "data platform engineer",
-      "automation engineer",
-      "test automation engineer",
-      "quality automation engineer",
-      "software test engineer",
-      "qa automation",
-      "test engineer",
-      "application support engineer",
-      "production support engineer",
-      "technical lead",
-      "tech lead",
-      "software architect",
-      "solutions engineer",
-      "software consultant",
-      "developer",
-      "programmer",
-      "programming",
-      "web applications",
-      "rest api",
-      "restful api",
-      "graphql",
-      "microservices architecture",
-      "distributed systems",
-      "event-driven architecture",
-      "event driven",
-      "message queues",
-      "kafka",
-      "redis",
-      "mongodb",
-      "sql developer",
-      "database developer",
-      "database engineer",
-      "integration developer",
-      "enterprise integration",
-      "application modernization",
-      "software modernization"
+      "toxicologist",
+      "toxicology",
+      "toxicological",
+      "ecotoxicologist",
+      "ecotoxicology",
+      "ecotoxicolog",
+      "environmental toxicolog",
+      "regulatory toxicolog",
+      "computational toxicolog",
+      "predictive toxicolog",
+      "aquatic toxicolog",
+      "wildlife toxicolog",
+      "research toxicolog",
+      "risk assess",
+      "risk assessor",
+      "human health risk",
+      "ecological risk",
+      "exposure scien",
+      "exposure assess",
+      "exposure modeling",
+      "exposure modelling",
+      "hazard assess",
+      "hazard identification",
+      "dose-response",
+      "dose response",
+      "pharmacokinetic",
+      "toxicokinetic",
+      "pbpk",
+      "environmental scien",
+      "environmental health",
+      "environmental chemist",
+      "environmental chemistry",
+      "environmental specialist",
+      "environmental analyst",
+      "environmental protection",
+      "environmental epidemiolog",
+      "environmental data",
+      "environmental monitoring",
+      "environmental assessment",
+      "exposure epidemiolog",
+      "water quality",
+      "drinking water",
+      "watershed",
+      "water resources",
+      "aquatic scien",
+      "limnolog",
+      "microplastic",
+      "microplastics",
+      "nanoplastic",
+      "nanomaterial",
+      "pfas",
+      "per- and polyfluoro",
+      "emerging contaminant",
+      "contaminant",
+      "pollutant",
+      "air pollution",
+      "water pollution",
+      "air quality",
+      "remediation",
+      "environmental remediation",
+      "chemical safety",
+      "chemical risk",
+      "chemical assess",
+      "chemical regulatory",
+      "product steward",
+      "hazardous materials",
+      "hazardous waste",
+      "environmental compliance",
+      "conservation toxicolog"
     ],
-
+    "_exclude_comment": "Titles containing any of these are dropped (junior/off-field roles).",
     "exclude": [
       "intern",
+      "interns",
       "internship",
       "co-op",
       "coop",
       "trainee",
       "apprentice",
-      "junior",
-      "entry level",
-      "entry-level",
-      "graduate",
-      "new grad",
-      "new graduate",
-      "student",
-      "undergraduate",
+      "technician",
       "research assistant",
+      "lab assistant",
       "teaching assistant",
-      "professor",
-      "lecturer",
+      "undergraduate",
+      "postdoc",
+      "postdoctoral",
+      "work-study",
       "volunteer",
       "fellowship",
-      "help desk",
-      "desktop support",
-      "field technician",
-      "hardware technician",
-      "network technician",
-      "manual tester",
-      "manual testing",
-      "electrical engineer",
-      "mechanical engineer",
-      "civil engineer",
-      "chemical engineer",
-      "manufacturing engineer",
-      "construction engineer",
-      "sales representative",
-      "account executive",
-      "recruiter",
-      "talent acquisition",
-      "technical writer",
-      "business analyst",
-      "project coordinator",
-      "scrum master",
-      "product manager",
-      "it manager",
-      "engineering manager",
-      "director of engineering",
-      "vice president engineering"
+      "engineer",
+      "engineering",
+      "ehs",
+      "occupational safety",
+      "occupational health",
+      "health and safety",
+      "health & safety"
     ],
-
+    "_fuzzy_comment": "Optional fuzzy pre-filter for LinkedIn title matching. When both fuzzy_seniority and fuzzy_domain are non-empty, role_is_relevant() uses these instead of the exact-phrase keywords.include filter. Catches title variants like 'Director, Engineering' when searching for 'Engineering Director'. Leave all three empty to use keyword-only matching.",
     "fuzzy_seniority": [],
     "fuzzy_domain": [],
     "fuzzy_exclude": []
   },
-
   "search_terms": {
+    "_comment": "Queries sent to the job boards' search boxes. Broader than 'keywords' (which then filters the titles).",
     "linkedin": [
-      "Senior Software Engineer",
-      "Software Engineer",
-      "Software Developer",
-      "Senior Full Stack Engineer",
-      "Full Stack Developer",
-      "Full Stack Software Engineer",
-      "Senior Backend Engineer",
-      "Backend Developer",
-      "Backend Software Engineer",
-      "Java Developer",
-      "Java Software Engineer",
-      "Senior Java Engineer",
-      "Spring Boot Developer",
-      "Spring Boot Engineer",
-      "React Developer",
-      "React Engineer",
-      "Angular Developer",
-      "Frontend Engineer",
-      "Frontend Developer",
-      "Node.js Developer",
-      "Node.js Engineer",
-      "TypeScript Developer",
-      "Python Developer",
-      "Application Developer",
-      "Application Engineer",
-      "Platform Engineer",
-      "Cloud Software Engineer",
-      "AWS Developer",
-      "Microservices Engineer",
-      "API Developer",
-      "Integration Engineer",
-      "Distributed Systems Engineer",
-      "DevOps Engineer",
-      "Software Engineer AWS",
-      "Software Engineer React",
-      "Software Engineer Java Spring Boot",
-      "Software Engineer Node.js",
-      "Technical Lead Software Engineer",
-      "Software Engineer Remote"
+      "toxicologist",
+      "environmental toxicologist",
+      "ecotoxicologist",
+      "regulatory toxicologist",
+      "computational toxicology",
+      "human health risk assessment",
+      "ecological risk assessment",
+      "exposure scientist",
+      "exposure assessment",
+      "environmental scientist",
+      "environmental health scientist",
+      "environmental chemist",
+      "environmental epidemiologist",
+      "water quality scientist",
+      "microplastics",
+      "PFAS",
+      "emerging contaminants",
+      "air quality scientist",
+      "product stewardship",
+      "chemical safety",
+      "environmental data scientist"
     ],
-
     "indeed": [
-      "Senior Software Engineer",
-      "Software Engineer",
-      "Full Stack Developer",
-      "Full Stack Engineer",
-      "Backend Developer",
-      "Backend Engineer",
-      "Java Developer",
-      "Java Spring Boot Developer",
-      "React Developer",
-      "Angular Developer",
-      "Node.js Developer",
-      "TypeScript Developer",
-      "Python Developer",
-      "Application Developer",
-      "Platform Engineer",
-      "Cloud Software Engineer",
-      "Software Developer Remote"
+      "toxicologist",
+      "environmental scientist",
+      "risk assessment",
+      "exposure scientist",
+      "ecotoxicologist",
+      "microplastics",
+      "water quality scientist",
+      "environmental health scientist"
     ],
-
     "glassdoor": [
-      "Senior Software Engineer",
-      "Software Engineer",
-      "Full Stack Developer",
-      "Full Stack Engineer",
-      "Backend Developer",
-      "Java Developer",
-      "Spring Boot Developer",
-      "React Developer",
-      "Angular Developer",
-      "Node.js Developer",
-      "Python Developer",
-      "Application Developer",
-      "Platform Engineer",
-      "Cloud Engineer"
+      "toxicologist",
+      "environmental scientist",
+      "risk assessment",
+      "exposure scientist",
+      "ecotoxicologist",
+      "microplastics",
+      "water quality scientist",
+      "environmental health scientist"
     ],
-
     "ziprecruiter": [
-      "Senior Software Engineer",
-      "Software Engineer",
-      "Full Stack Developer",
-      "Backend Developer",
-      "Java Developer",
-      "React Developer",
-      "Angular Developer",
-      "Node.js Developer",
-      "Python Developer",
-      "Application Developer",
-      "Platform Engineer"
+      "toxicologist",
+      "environmental scientist",
+      "risk assessment",
+      "exposure scientist",
+      "ecotoxicologist",
+      "microplastics",
+      "water quality scientist",
+      "environmental health scientist"
     ],
-
     "google_jobs": [
-      "Senior Software Engineer",
-      "Software Engineer",
-      "Full Stack Developer",
-      "Backend Software Engineer",
-      "Java Developer",
-      "Spring Boot Developer",
-      "React Developer",
-      "Angular Developer",
-      "Node.js Developer",
-      "Python Developer",
-      "Application Developer",
-      "Cloud Software Engineer",
-      "Platform Engineer"
+      "toxicologist",
+      "environmental scientist",
+      "risk assessment",
+      "exposure scientist",
+      "ecotoxicologist",
+      "microplastics",
+      "water quality scientist",
+      "environmental health scientist"
     ],
-
     "hiring_cafe": [
-      "Software Engineer",
-      "Senior Software Engineer",
-      "Full Stack Developer",
-      "Backend Developer",
-      "Java Developer",
-      "React Developer",
-      "Application Developer"
+      "toxicologist",
+      "environmental scientist",
+      "risk assessment",
+      "exposure scientist",
+      "ecotoxicologist",
+      "microplastics",
+      "water quality scientist",
+      "environmental health scientist"
     ],
-
     "calcareers": [
-      "Software Engineer",
-      "Software Developer",
-      "Application Developer",
-      "IT Specialist",
-      "Programmer Analyst"
+      "toxicologist",
+      "environmental scientist",
+      "risk assessment",
+      "exposure",
+      "water quality",
+      "microplastics",
+      "hazard",
+      "environmental health",
+      "ecologist"
     ],
-
     "usajobs": [
-      "Software Engineer",
-      "Software Developer",
-      "Application Developer",
-      "IT Specialist",
-      "Computer Scientist",
-      "Information Technology Specialist"
+      "toxicologist",
+      "environmental protection specialist",
+      "environmental health",
+      "ecotoxicology",
+      "exposure science",
+      "risk assessment",
+      "environmental scientist",
+      "microplastics",
+      "ecologist"
     ],
-
     "governmentjobs": [
-      "Software Engineer",
-      "Software Developer",
-      "Application Developer",
-      "Programmer Analyst",
-      "Systems Analyst",
-      "IT Specialist"
+      "toxicologist",
+      "environmental scientist",
+      "environmental health",
+      "risk assessment",
+      "water quality",
+      "air quality",
+      "hazardous materials",
+      "environmental specialist"
     ],
-
     "workday": [
-      "Senior Software Engineer",
-      "Software Engineer",
-      "Full Stack Developer",
-      "Backend Developer",
-      "Java Developer",
-      "Application Developer",
-      "Platform Engineer"
+      "toxicologist",
+      "environmental scientist",
+      "risk assessment",
+      "exposure scientist",
+      "environmental health",
+      "water quality"
     ]
   },
-
   "locations": {
+    "_comment": "LinkedIn needs a geoId (find via the guest endpoint; leave blank to let LinkedIn resolve the text). JobSpy-backed boards such as Indeed, Glassdoor, ZipRecruiter, and Google Jobs need a location + country (USA, Australia, Canada, GB...). locations.hiring_cafe is retained for compatibility, but the legacy HiringCafe route is currently blocked upstream by a Cloudflare challenge. The map auto-fits to wherever the jobs are.",
     "linkedin": [
       {
-        "name": "Pittsburgh PA",
-        "location": "Pittsburgh, Pennsylvania, United States",
+        "name": "California",
+        "location": "California, United States",
+        "geoId": "102095887"
+      },
+      {
+        "name": "Portland OR",
+        "location": "Portland, Oregon Metropolitan Area",
+        "geoId": "90000079"
+      },
+      {
+        "name": "Bend OR",
+        "location": "Bend, Oregon, United States",
         "geoId": ""
       },
       {
-        "name": "Coraopolis PA",
-        "location": "Coraopolis, Pennsylvania, United States",
-        "geoId": ""
+        "name": "Australia",
+        "location": "Australia",
+        "geoId": "101452733"
       },
       {
-        "name": "Robinson Township PA",
-        "location": "Robinson Township, Pennsylvania, United States",
-        "geoId": ""
-      },
-      {
-        "name": "Monroeville PA",
-        "location": "Monroeville, Pennsylvania, United States",
-        "geoId": ""
-      },
-      {
-        "name": "Remote USA",
-        "location": "United States",
+        "name": "Remote discovery",
+        "location": "Worldwide",
         "geoId": "",
         "remote": true
       }
     ],
-
     "indeed": [
-      {"location": "Pittsburgh, PA", "country": "USA"},
-      {"location": "Coraopolis, PA", "country": "USA"},
-      {"location": "Robinson Township, PA", "country": "USA"},
-      {"location": "Monroeville, PA", "country": "USA"},
-      {"location": "Remote", "country": "USA"}
+      {
+        "location": "California",
+        "country": "USA"
+      },
+      {
+        "location": "Portland, OR",
+        "country": "USA"
+      },
+      {
+        "location": "Bend, OR",
+        "country": "USA"
+      },
+      {
+        "location": "Australia",
+        "country": "Australia"
+      },
+      {
+        "location": "Remote",
+        "country": "USA"
+      }
     ],
-
     "glassdoor": [
-      {"location": "Pittsburgh, PA", "country": "USA"},
-      {"location": "Coraopolis, PA", "country": "USA"},
-      {"location": "Robinson Township, PA", "country": "USA"},
-      {"location": "Monroeville, PA", "country": "USA"},
-      {"location": "Remote", "country": "USA"}
+      {
+        "location": "California",
+        "country": "USA"
+      },
+      {
+        "location": "Portland, OR",
+        "country": "USA"
+      },
+      {
+        "location": "Bend, OR",
+        "country": "USA"
+      },
+      {
+        "location": "Australia",
+        "country": "Australia"
+      }
     ],
-
     "ziprecruiter": [
-      {"location": "Pittsburgh, PA", "country": "USA"},
-      {"location": "Coraopolis, PA", "country": "USA"},
-      {"location": "Robinson Township, PA", "country": "USA"},
-      {"location": "Monroeville, PA", "country": "USA"},
-      {"location": "Remote", "country": "USA"}
+      {
+        "location": "California",
+        "country": "USA"
+      },
+      {
+        "location": "Portland, OR",
+        "country": "USA"
+      },
+      {
+        "location": "Bend, OR",
+        "country": "USA"
+      }
     ],
-
     "google_jobs": [
-      {"location": "Pittsburgh, PA", "country": "USA"},
-      {"location": "Coraopolis, PA", "country": "USA"},
-      {"location": "Robinson Township, PA", "country": "USA"},
-      {"location": "Monroeville, PA", "country": "USA"},
-      {"location": "Remote", "country": "USA"}
+      {
+        "location": "California",
+        "country": "USA"
+      },
+      {
+        "location": "Portland, OR",
+        "country": "USA"
+      },
+      {
+        "location": "Bend, OR",
+        "country": "USA"
+      },
+      {
+        "location": "Australia",
+        "country": "Australia"
+      }
     ],
-
     "hiring_cafe": [
-      {"location": "United States"}
+      {
+        "location": "United States"
+      }
     ],
-
-    "calcareers": [],
-    "usajobs": [],
-    "governmentjobs": [],
-
-    "workday": [
-      {"location": "Pittsburgh, PA", "country": "USA"},
-      {"location": "Remote", "country": "USA"}
-    ],
-
+    "_linkedin_partitions_comment": "Optional. Used by --linkedin-emit-matrix / --linkedin-backfill-partition for parallel backfill. Each state gets one matrix worker per search term. High-volume states can be day-sliced to work around LinkedIn's ~1000 result/query cap. Leave empty to use single-run backfill (--linkedin-backfill).",
     "linkedin_partitions": {
       "states": [],
       "high_volume": {
@@ -417,243 +342,274 @@
       }
     }
   },
-
   "location_filter": {
+    "_comment": "Case-insensitive substrings matched against a job's location text. Used to post-filter boards that don't support geo-scoping at the API level: the curated direct-ATS sweep, and NEOGOV/GovernmentJobs.com (a nationwide board). Keep this in sync with your locations.* entries above.",
     "terms": [
-      "pennsylvania",
-      ", pa",
-      "pittsburgh",
-      "coraopolis",
-      "robinson township",
-      "robinson",
-      "monroeville",
-      "moon township",
-      "moon township, pa",
-      "kennedy township",
-      "north fayette",
-      "south fayette",
-      "crafton",
-      "oakdale",
-      "imperial",
-      "mckees rocks",
-      "sewickley",
-      "bridgeville",
-      "canonsburg",
-      "cranberry township",
-      "wexford",
-      "mars, pa",
-      "bethel park",
-      "mt. lebanon",
-      "mount lebanon",
-      "upper st. clair",
-      "west mifflin",
-      "plum, pa",
-      "export, pa",
-      "irwin, pa",
-      "greensburg",
+      "california",
+      ", ca",
       "remote",
-      "work from home",
-      "anywhere in the us",
-      "united states",
-      "usa",
-      "hybrid"
+      "hybrid",
+      "sacramento",
+      "davis",
+      "west sacramento",
+      "rancho cordova",
+      "elk grove",
+      "roseville",
+      "folsom",
+      "woodland",
+      "bay area",
+      "san francisco",
+      "south san francisco",
+      "oakland",
+      "berkeley",
+      "emeryville",
+      "richmond",
+      "palo alto",
+      "mountain view",
+      "menlo park",
+      "sunnyvale",
+      "santa clara",
+      "san jose",
+      "san mateo",
+      "redwood city",
+      "fremont",
+      "hayward",
+      "concord",
+      "walnut creek",
+      "pleasanton",
+      "livermore",
+      "novato",
+      "san rafael",
+      "vacaville",
+      "los angeles",
+      "long beach",
+      "irvine",
+      "costa mesa",
+      "san diego",
+      "riverside",
+      "pasadena",
+      "santa monica",
+      "torrance",
+      "fountain valley",
+      "santa barbara",
+      "san luis obispo",
+      "fresno",
+      "monterey",
+      "portland, or",
+      "portland, oregon",
+      "bend, or",
+      "bend, oregon",
+      "oregon",
+      "beaverton",
+      "hillsboro",
+      "eugene",
+      "salem, or",
+      "corvallis",
+      "redmond, or",
+      "australia",
+      "sydney",
+      "melbourne",
+      "brisbane",
+      "perth",
+      "adelaide",
+      "canberra",
+      "new south wales",
+      "victoria",
+      "queensland",
+      "western australia",
+      "tasmania"
     ]
   },
-
   "google_jobs": {
+    "_comment": "Optional exact Google Jobs queries. Leave empty to auto-build queries such as '<term> jobs near <location> since yesterday' from search_terms.google_jobs and locations.google_jobs. If the free JobSpy path is blocked, set SERPAPI_API_KEY or OXYLABS_USERNAME/OXYLABS_PASSWORD as GitHub Actions secrets for an API fallback.",
     "queries": [],
     "serpapi_api_key": "",
     "oxylabs_username": "",
     "oxylabs_password": ""
   },
-
   "jobspy": {
+    "_comment": "Optional. Prefer JOBSPY_PROXIES as a GitHub Actions secret/env var for private proxy credentials. Use only if JobSpy-backed boards are blocked.",
     "proxies": [],
     "user_agent": ""
   },
-
   "hiring_cafe": {
+    "_comment": "Legacy setting retained for compatibility. As of 2026-10-22, HiringCafe redirects /jobs/<query> to hiringcafe.com and returns a Cloudflare 403 challenge to this non-browser client. max_pages cannot fix the block; see README before enabling or replacing this source.",
     "max_pages": 3
   },
-
   "employers": {
+    "_priority_comment": "Optional. Companies worth a daily 'priority' digest even on a quiet day (case-insensitive substring match on the company name). Leave [] to disable.",
     "priority": [
-      "Google",
-      "Microsoft",
-      "Amazon",
-      "AWS",
-      "Apple",
-      "Meta",
-      "Netflix",
-      "Salesforce",
-      "Adobe",
-      "Oracle",
-      "IBM",
-      "Cisco",
-      "Intuit",
-      "ServiceNow",
-      "Workday",
-      "Uber",
-      "Airbnb",
-      "PayPal",
-      "Stripe",
-      "JPMorgan Chase",
-      "PNC",
-      "PNC Financial",
-      "BNY",
-      "Highmark",
-      "UPMC",
-      "Bayer",
-      "Duolingo",
-      "Aurora Innovation",
-      "Astrobotic",
-      "Carnegie Mellon University",
-      "Pittsburgh Regional Health Initiative",
-      "FedEx",
-      "Walmart Global Tech",
-      "Target",
-      "Capital One",
-      "Cognizant",
-      "Accenture",
-      "Deloitte",
-      "EPAM Systems",
-      "Globant",
-      "Thoughtworks",
-      "Slalom",
-      "CGI",
-      "Infosys",
-      "TCS",
-      "Wipro",
-      "Capgemini",
-      "Robert Half",
-      "TEKsystems"
+      "Ramboll",
+      "Exponent",
+      "Gradient",
+      "ToxStrategies",
+      "Cardno",
+      "Stantec",
+      "Tetra Tech",
+      "ICF International",
+      "Abt Associates",
+      "Eastern Research Group",
+      "Integral Consulting",
+      "Geosyntec",
+      "Arcadis",
+      "AECOM",
+      "Montrose Environmental",
+      "Trinity Consultants",
+      "GHD Group",
+      "Environmental Resources Management",
+      "SLR Consulting",
+      "Wood Environment",
+      "Sciome",
+      "ChemRisk",
+      "Southern California Coastal Water Research Project",
+      "SCCWRP",
+      "San Francisco Estuary Institute",
+      "Silent Spring Institute",
+      "Environmental Defense Fund",
+      "Natural Resources Defense Council",
+      "Environmental Working Group",
+      "Ocean Conservancy",
+      "Pew Charitable Trusts",
+      "Health Effects Institute",
+      "RTI International",
+      "Battelle",
+      "Green Science Policy Institute",
+      "Defend Our Health",
+      "Moore Institute",
+      "Environmental Protection Agency",
+      "California Environmental Protection",
+      "Office of Environmental Health Hazard",
+      "State Water Resources Control",
+      "California Air Resources Board",
+      "Department of Toxic Substances Control",
+      "National Institute of Environmental Health",
+      "Geological Survey",
+      "Procter & Gamble",
+      "Unilever",
+      "Corteva",
+      "Syngenta",
+      "Dow Chemical",
+      "BASF Corporation"
     ],
-
-    "exclude": []
+    "_exclude_comment": "Optional. Drop roles from these companies even if the title matches (case-insensitive substring). Used here to remove pharma/drug-development.",
+    "exclude": [
+      "pharmaceutical",
+      "pharma ",
+      "therapeutics",
+      "biopharma",
+      "biotech",
+      "biologics",
+      "biosciences",
+      "genomics",
+      "oncolog",
+      "biomedicine",
+      "genentech",
+      "gilead",
+      "pfizer",
+      "merck",
+      "novartis",
+      "abbvie",
+      "regeneron",
+      "moderna",
+      "biogen",
+      "sanofi",
+      "astrazeneca",
+      "takeda",
+      "biomarin",
+      "alnylam",
+      "incyte",
+      "exelixis",
+      "neurocrine",
+      "ionis",
+      "denali",
+      "acadia",
+      "adarx",
+      "genmab",
+      "galapagos",
+      "insitro",
+      "recursion",
+      "cytokinetics",
+      "vertex pharm",
+      "bristol-myers",
+      "bristol myers"
+    ]
   },
-
   "priority_topics": {
+    "_comment": "Optional. Roles touching these get a gold ★ + a 'Priority topics' filter on the dashboard. [name, regex] pairs.",
     "terms": [
       [
-        "Java / Spring Boot",
-        "java|spring boot|spring framework"
+        "microplastics",
+        "microplastic|nanoplastic|microfiber"
       ],
       [
-        "React / TypeScript",
-        "react|typescript|type script"
+        "ecotoxicology",
+        "ecotoxicolog"
       ],
       [
-        "Angular",
-        "angular"
+        "endocrine-disrupting chemicals",
+        "endocrine[\\s-]?disrupt|\\bedcs?\\b"
       ],
       [
-        "Node.js",
-        "node.js|nodejs|node js"
-      ],
-      [
-        "Python",
-        "python|django|flask|fastapi"
-      ],
-      [
-        "AWS / Cloud",
-        "aws|amazon web services|cloud computing"
-      ],
-      [
-        "Microservices",
-        "microservices|micro-services|distributed systems"
-      ],
-      [
-        "REST / API",
-        "rest api|restful|api development|graphql"
-      ],
-      [
-        "Docker / Kubernetes",
-        "docker|kubernetes|k8s|containerization"
-      ],
-      [
-        "MongoDB / Redis",
-        "mongodb|mongo db|redis"
-      ],
-      [
-        "CI/CD",
-        "ci/cd|continuous integration|continuous deployment"
-      ],
-      [
-        "Full Stack",
-        "full.stack|fullstack"
+        "R / Shiny",
+        "\\brshiny\\b|\\br[\\s-]?shiny\\b|shiny\\s*(?:app|dashboard|server)|\\bshiny\\b"
       ]
     ]
   },
-
   "role_categories": {
+    "_comment": "Dashboard 'Role' filter buckets, applied top-to-bottom to each title. [name, regex] pairs.",
     "terms": [
       [
-        "Full Stack",
-        "full.stack|fullstack"
+        "Toxicology",
+        "toxicolog"
       ],
       [
-        "Backend",
-        "backend|back-end|back end|java developer|spring boot|node.js|nodejs"
+        "Risk/Exposure",
+        "risk assess|exposure|hazard|dose.response|pharmacokinetic|toxicokinetic"
       ],
       [
-        "Frontend",
-        "frontend|front-end|front end|react|angular|typescript"
+        "Water",
+        "water|drinking water|watershed|aquatic|marine|limnolog"
       ],
       [
-        "Software Engineering",
-        "software engineer|software developer|software development"
+        "Contaminants",
+        "microplastic|nanoplastic|pfas|contaminant|pollution|remediation"
       ],
       [
-        "Platform/Cloud",
-        "platform engineer|cloud engineer|aws|infrastructure"
+        "Environmental Health",
+        "environmental health|epidemiolog|public health"
       ],
       [
-        "DevOps/SRE",
-        "devops|site reliability|sre|reliability engineer"
+        "Environmental Science",
+        "environmental|ecolog|sustainab|conservation|chemist"
       ],
       [
-        "Data Engineering",
-        "data engineer|data platform|data infrastructure"
+        "Policy/Regulatory",
+        "policy|regulatory|stewardship|registration|reach\\b|affairs"
       ],
       [
-        "Application Development",
-        "application developer|application engineer|enterprise application"
+        "Data Science",
+        "data scien|data analyst|biostatistic|informatic"
       ],
       [
-        "QA/Automation",
-        "automation engineer|test automation|qa automation|software test"
-      ],
-      [
-        "Architecture/Technical Lead",
-        "architect|technical lead|tech lead|staff engineer"
-      ],
-      [
-        "Integration",
-        "integration engineer|integration developer|api developer"
+        "Academic",
+        "professor|faculty|lecturer"
       ]
     ]
   },
-
   "notify": {
+    "_comment": "Pushover phone alerts (optional; needs PUSHOVER_TOKEN/USER secrets). Notify when a new role is a priority-topic OR scores at/above min_fit.",
     "min_fit": 75,
     "weekly_digest": {
+      "_comment": "Optional weekly Pushover brief. Prefer enabling via the WEEKLY_DIGEST_PUSHOVER repository variable so forks stay quiet by default.",
       "enabled": false,
       "days": 7
     }
   },
-
   "marketing_digest": {
+    "_comment": "Operational settings for the optional marketing digest workflow. Searches use this config's restored terms and locations.",
     "sources": [
       "linkedin",
-      "indeed",
-      "ZipRecruiter",
-      "Glassdoor",
-      "Google Jobs",
-      "Hiring Cafe",
-      "USAJobs",
-      "JazzJobs",
-      "Lever",
-      "Greenhouse"
+      "indeed"
     ],
     "lookback_hours": 24,
     "max_results_per_query": 20,
