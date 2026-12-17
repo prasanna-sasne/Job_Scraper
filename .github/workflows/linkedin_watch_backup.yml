@@ -28,68 +28,102 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
+          set -euo pipefail
+
           current_hour=$(date -u +%Y-%m-%dT%H)
-          last=$(gh -R ${{ github.repository }} run list \
+
+          last=$(gh -R "${{ github.repository }}" run list \
             --workflow=linkedin_watch.yml --limit 1 \
             --json createdAt,status)
-          status=$(echo "$last" | jq -r '.[0].status')
-          createdAt=$(echo "$last" | jq -r '.[0].createdAt')
-          if [ "$status" = "in_progress" ] || [ "$status" = "queued" ]; then
+
+          status=$(echo "$last" | jq -r '.[0].status // ""')
+          createdAt=$(echo "$last" | jq -r '.[0].createdAt // ""')
+
+          if [[ "$status" == "in_progress" || "$status" == "queued" ]]; then
             echo "linkedin_watch in flight ($status); nothing to do"
             exit 0
           fi
-          if [ "${createdAt:0:13}" = "$current_hour" ]; then
+
+          if [[ "$createdAt" == "$current_hour"* ]]; then
             echo "linkedin_watch already ran this hour at $createdAt"
             exit 0
           fi
+
           echo "No linkedin_watch run in $current_hour, dispatching backup"
-          gh -R ${{ github.repository }} workflow run linkedin_watch.yml --ref main
+          gh -R "${{ github.repository }}" workflow run linkedin_watch.yml --ref main
 
       - name: Indeed — dispatch backup if no run this UTC hour
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
-          # If the previous step just dispatched a LinkedIn rescue, give it time
-          # to start running (leave the concurrency group's single pending slot)
-          # before this dispatch adds Indeed to the same group.
+          set -euo pipefail
+
+          # Give a LinkedIn rescue time to start before dispatching Indeed.
           sleep 90
+
           current_hour=$(date -u +%Y-%m-%dT%H)
-          last=$(gh -R ${{ github.repository }} run list \
+
+          last=$(gh -R "${{ github.repository }}" run list \
             --workflow=indeed_watch.yml --limit 1 \
             --json createdAt,status)
-          status=$(echo "$last" | jq -r '.[0].status')
-          createdAt=$(echo "$last" | jq -r '.[0].createdAt')
-          if [ "$status" = "in_progress" ] || [ "$status" = "queued" ]; then
+
+          status=$(echo "$last" | jq -r '.[0].status // ""')
+          createdAt=$(echo "$last" | jq -r '.[0].createdAt // ""')
+
+          if [[ "$status" == "in_progress" || "$status" == "queued" ]]; then
             echo "indeed_watch in flight ($status); nothing to do"
             exit 0
           fi
-          if [ "${createdAt:0:13}" = "$current_hour" ]; then
+
+          if [[ "$createdAt" == "$current_hour"* ]]; then
             echo "indeed_watch already ran this hour at $createdAt"
             exit 0
           fi
+
           echo "No indeed_watch run in $current_hour, dispatching backup"
-          gh -R ${{ github.repository }} workflow run indeed_watch.yml --ref main
+          gh -R "${{ github.repository }}" workflow run indeed_watch.yml --ref main
 
       - name: Priority Employer — dispatch backup if >25h stale
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
-          last=$(gh -R ${{ github.repository }} run list \
+          set -euo pipefail
+
+          last=$(gh -R "${{ github.repository }}" run list \
             --workflow=scrape_jobs.yml --limit 1 \
             --json createdAt,status)
-          status=$(echo "$last" | jq -r '.[0].status')
-          createdAt=$(echo "$last" | jq -r '.[0].createdAt')
-          if [ "$status" = "in_progress" ] || [ "$status" = "queued" ]; then
+
+          status=$(echo "$last" | jq -r '.[0].status // ""')
+          createdAt=$(echo "$last" | jq -r '.[0].createdAt // ""')
+
+          if [[ "$status" == "in_progress" || "$status" == "queued" ]]; then
             echo "scrape_jobs in flight ($status); nothing to do"
             exit 0
           fi
-          hours_since=$(python3 -c "from datetime import datetime, timezone; d=datetime.fromisoformat('$createdAt'.replace('Z','+00:00')); print(int((datetime.now(timezone.utc)-d).total_seconds()/3600))")
-          if [ "$hours_since" -lt 25 ]; then
+
+          if [[ -z "$createdAt" || "$createdAt" == "null" ]]; then
+            echo "No previous scrape_jobs run found; dispatching backup"
+            gh -R "${{ github.repository }}" workflow run scrape_jobs.yml --ref main
+            exit 0
+          fi
+
+          hours_since=$(CREATED_AT="$createdAt" python3 - <<'PY'
+          import os
+          from datetime import datetime, timezone
+
+          try:
+              value = os.environ["CREATED_AT"].replace("Z", "+00:00")
+              d = datetime.fromisoformat(value)
+              print(int((datetime.now(timezone.utc) - d).total_seconds() / 3600))
+          except (ValueError, TypeError):
+              print(-1)
+          PY
+          )
+
+          if [[ "$hours_since" -ge 0 && "$hours_since" -lt 25 ]]; then
             echo "scrape_jobs ran ${hours_since}h ago; nothing to do"
             exit 0
           fi
-          echo "scrape_jobs stale (${hours_since}h), dispatching backup"
-          gh -R ${{ github.repository }} workflow run scrape_jobs.yml --ref main
+
+          echo "scrape_jobs stale or timestamp invalid (${hours_since}h); dispatching backup"
+          gh -R "${{ github.repository }}" workflow run scrape_jobs.yml --ref main
